@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrega de Ejercicios</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 20px;
+        }
+        h1{
+            color: #1e1e1e;
+            font-size: 40px;
+        }
+        h2{
+            color: #333;
+        }
+        .respuesta{
+            background-color: #dfe8b5;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 6px solid #8a9b3d;
+            width: 80%;
+        }
+        pre{
+            font-size: 16px;
+        }
+    </style>
+    </head>
+<body>
+    <h1>Entrega de Ejercicios</h1>
+
+    <div class="respuesta">
+        <h2>Ejercicio 1</h2>
+        <iframe src="Ejercisio1.html" width="100%" height="300px" style="border: none;"></iframe>
+    </div>
+
+    <div class="respuesta">
+        <h2>Ejercicio 2</h2>
+        <iframe src="Ejercisio2.html" width="100%" height="300px" style="border: none;"></iframe>
+    </div>
+
+    <div class="respuesta">
+        <h2>Ejercicio 3</h2>
+        <iframe src="Ejercisio3.html" width="100%" height="300px" style="border: none;"></iframe>
+    </div>
+
+    <div class="respuesta">
+        <h2>Ejercicio 4</h2>
+        <iframe src="Ejercisio4.html" width="100%" height="300px" style="border: none;"></iframe>
+    </div>
+
+</body>
+</html>
+</head>
+
+<body>
+    <h1>Entrega de Ejercicios HTML</h1>
+
+    <h2>Alumno: Juan Siles</h2>
+
+    <h3>Ejercicio 1</h3>
+
+    <div class="respuesta">
+        <pre>
+# Lista de colores
+colores = ("Rojo", "Azul", "Verde")
+
+# Mostrar primer color
+print(colores[0])
+        </pre>
+    </div>
+
+    <h3>Ejercicio 2</h3>
+
+    <div class="respuesta">
+        <pre>
+# Datos de usuario
+usuario = ("Carlos", 20, "Programación")
+
+# Mostrar edad
+print(usuario[1])
+        </pre>
+    </div>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eventos JS</title>
+</head>
+<body>
+<!-- 1. Validación en tiempo real -->
+
+<h3>Validación en tiempo real</h3>
+
+<input id="texto">
+
+<p id="mensaje">Este texto es ...</p>
+<script>
+
+document.getElementById("texto").addEventListener("keydown", () => {
+
+let valor = document.getElementById("texto").value;
+
+let mensaje = document.getElementById("mensaje");
+if (valor.length < 5) {
+
+mensaje.innerText = "Muy corto!";
+
+} else {
+
+mensaje.innerText = "Correcto!";
+}
+
+});
+</script>
+
+<hr>
+<!-- 2. Lista dinámica -->
+
+<h3>Lista dinámica</h3>
+
+<input id="item">
+
+<button id="agregar">Agregar</button>
+<ul id="lista"></ul>
+
+<script>
+
+document.getElementById("agregar").addEventListener("click", () => {
+
+let texto = document.getElementById("item").value;
+
+let li = document.createElement("li");
+
+li.textContent = texto;
+
+document.getElementById("lista").appendChild(li);
+
+});
+
+</script>
+
+<hr>
+
+<!-- 3. Cambio de tema -->
+
+<h3>Cambio de tema</h3>
+
+<button id="modo">Modo oscuro</button>
+
+<script>
+
+document.getElementById("modo").addEventListener("click", () => {
+
+document.body.classList.toggle("dark");
+
+});
+
+</script>
+
+<style>
+
+.dark {
+
+background-color: black;
+
+color: white;
+
+}
+
+</style>
+
+<hr>
+
+<!-- 4. Mini app: contador regresivo -->
+
+<h3>Contador regresivo</h3>
+
+<p id="tiempo">10</p>
+
+<script>
+
+let tiempo = 10;
+
+let intervalo = setInterval(() => {
+
+tiempo = tiempo - 1;
+
+document.getElementById("tiempo").innerText = tiempo;
+
+if (tiempo === 0) {
+
+clearInterval(intervalo);
+
+}
+
+}, 1000);
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="frmFechas">
+    <input type="month" id="meses">
+    <input type="week" id="semanas">
+
+    <input type="email" id="correo">
+    <button type="submit">Enviar</button>
+
+</form>
+<script>
+    const frmFechas = document.getElementById('frmFechas')
+    let correo = document.getElementById('correo')
+
+    let meses = document.getElementById('meses')
+    let semanas = document.getElementById('semanas')
+    frmFechas.addEventListener('submit', () => {
+        document.writeln('Datos enviados...<br>')
+
+        document.writeln(correo.value + '<br>')
+
+        document.writeln(meses.value + '<br>')
+        document.writeln(semanas.value + '<br>')
+    })
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Eventos</h1>
+    <audio id="audio" 
+           onplay="playAudio()" 
+           onpause="enPausa()"
+           src="Kris R. Ft. GeezyDee - Tuki Tuki.mp3"
+           controls>
+    </audio>
+    <input style="width: 300px;" 
+           type="label" 
+           id="lblaudio" 
+           value="" 
+           readonly>
+<script>
+function playAudio() {
+    document.getElementById("lblaudio").value = "kris R. Ft. GeezyDee - Tuki Tuki.mp3";
+}
+function enPausa() {
+    document.getElementById("lblaudio").value = "En pausa...";
+}
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!-- Construir la función alternarLuz() que modifica el color de fondo de la caja -->
+<div id="caja" style="width: 100px; height: 100px; background: gray;"></div>
+<!-- Evento en línea llamando a la función de JS -->
+<button onclick="alternarLuz()">Interruptor</button>
+<script>
+function alternarLuz() {
+    let caja = document.getElementById("caja");
+    if (caja.style.background == "gray") {
+        caja.style.background = "yellow";
+    } else {
+        caja.style.background = "gray";
+    }
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<!-- Completar el código para que cada vez que se pulse el botón se incremente el número -->
+<p>Clics: <span id="contador">0</span></p>
+
+<button id="btnContar">Incrementar</button>
+<script>
+
+let contador = 0;
+document.getElementById("btnContar").onclick = function () {
+    contador++;
+    document.getElementById("contador").textContent = contador;
+
+};
+</script>
+
+</body>
+</html>
